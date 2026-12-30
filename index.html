@@ -700,6 +700,59 @@ body.in-panel .container{
 @keyframes gkUploadMove{from{transform:translateX(-15%);width:25%}to{transform:translateX(250%);width:45%}}
 #spPreviewBox,#apPreviewBox{min-height:110px}
 .cat-preview-img{max-width:150px;max-height:150px;object-fit:contain;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;padding:5px}
+
+
+/* Rider premium refresh */
+body:has(.rider-gps-page), body:has(.rider-quick-find){background:#f2f6fb}
+.rider-gps-page{display:grid;gap:14px}
+.rider-hero{position:relative;overflow:hidden;border-radius:26px;padding:24px;background:linear-gradient(125deg,#092c4b 0%,#075985 54%,#0e7490 100%);color:#fff;box-shadow:0 18px 42px rgba(7,47,79,.18)}
+.rider-hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-70px;top:-95px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.rider-hero-top{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:1.5px;color:#a5f3fc}
+.rider-live-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 5px rgba(52,211,153,.14)}
+.rider-hero h2{font-size:clamp(23px,4vw,32px);color:#fff;margin:13px 0 5px;letter-spacing:-.7px}
+.rider-hero p{max-width:580px;color:#d8f2ff;font-size:13px;line-height:1.6;margin:0}
+.rider-gps-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+.rider-gps-start,.rider-gps-stop{border:0;border-radius:13px;padding:12px 17px;font-size:13px;font-weight:900}
+.rider-gps-start{background:#a7f3d0;color:#064e3b;box-shadow:0 7px 18px rgba(0,0,0,.12)}
+.rider-gps-stop{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.rider-gps-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.rider-gps-info>div{background:#fff;border:1px solid #e1eaf3;border-radius:17px;padding:15px;box-shadow:0 6px 18px rgba(20,50,80,.045);min-width:0}
+.rider-gps-info small,.rider-map-head small{display:block;color:#74849a;font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:6px}
+.rider-gps-info b{display:block;color:#123453;font-size:13px;overflow-wrap:anywhere}
+.rider-map-head{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e1eaf3;border-bottom:0;border-radius:18px 18px 0 0;padding:15px 17px}
+.rider-map-head b{font-size:14px;color:#123453}
+.rider-map-head span{font-size:22px}
+.rider-map-canvas{height:330px;min-height:250px;border:1px solid #e1eaf3;border-radius:0 0 18px 18px;overflow:hidden;background:linear-gradient(135deg,#e5f2f7,#f7fbff)}
+.rider-gps-note{padding:13px 15px;background:#eff7ff;border:1px solid #d5e9fa;border-radius:14px;color:#45647d;font-size:11.5px;line-height:1.6}
+.rider-quick-find{background:linear-gradient(145deg,#fff,#f8fbff);border:1px solid #dce8f4;border-radius:20px;padding:15px;margin:14px 0;box-shadow:0 8px 24px rgba(15,39,68,.055)}
+.rider-quick-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rider-quick-title>span{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#e9f3ff;color:#1769c2;font-size:20px}
+.rider-quick-title b{display:block;color:#15395c;font-size:14px}
+.rider-quick-title small{display:block;color:#72849a;font-size:11px;margin-top:2px}
+.rider-quick-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.rider-quick-row input{min-width:0;border:1.5px solid #d8e3ef;border-radius:12px;padding:12px;background:#fff;font-size:13px;outline:none}
+.rider-quick-row input:focus{border-color:#2682c8;box-shadow:0 0 0 3px rgba(38,130,200,.1)}
+.rider-quick-row button{border:0;border-radius:12px;padding:0 14px;background:#1769c2;color:#fff;font-size:12px;font-weight:900}
+.rider-quick-row .rider-scan-btn{background:#0f766e}
+.rider-quick-status{font-size:11px;color:#587087;margin-top:8px;min-height:15px}
+.rider-quick-scan{margin-top:12px;background:#0b1e32;border-radius:14px;padding:9px}
+.rider-quick-scan[hidden]{display:none}
+.rider-quick-scan video{width:100%;max-height:260px;object-fit:cover;border-radius:10px}
+.rider-quick-scan-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d8e7f5;font-size:11px;padding:8px 2px 2px}
+.rider-quick-scan-actions button{border:0;border-radius:9px;background:#fff;color:#123453;padding:7px 10px;font-size:11px;font-weight:800}
+#portalWorkspace:has(.rider-quick-find)>.card{border:1px solid #e2eaf3;border-radius:23px;box-shadow:0 12px 30px rgba(15,39,68,.06);padding:20px}
+#portalWorkspace:has(.rider-quick-find) h2{color:#123453;letter-spacing:-.5px}
+#portalWorkspace:has(.rider-quick-find) .rider-subtabs{background:#edf4fb;padding:5px;border-radius:14px}
+#portalWorkspace:has(.rider-quick-find) .rider-subtab{border:0}
+@media(max-width:560px){
+ .rider-hero{padding:20px;border-radius:21px}
+ .rider-gps-info{grid-template-columns:1fr}
+ .rider-map-canvas{height:280px}
+ .rider-quick-row{grid-template-columns:1fr 1fr}
+ .rider-quick-row input{grid-column:1/-1}
+ .rider-quick-row button{min-height:42px}
+ #portalWorkspace:has(.rider-quick-find)>.card{padding:14px;border-radius:19px}
+}
 </style>
 <style>
 /* Standalone Rider page — fixed portal */
@@ -1271,7 +1324,7 @@ function canRoleTransitionOrder(order, role, nextStatus){
   }
   if(role === "rider"){
     // Rider can ONLY pickup after Seller packed (Packing -> Dispatched) and deliver after dispatch (Dispatched/Picked Up -> Delivered)
-    if(nextStatus === "Dispatched") return cur === "Packing" && order?.packetConfirmed === true;
+    if(nextStatus === "Dispatched") return cur === "Packing" && order?.packetConfirmed === true && order?.assignedRiderUid === (getEffectiveRiderProfile()?.uid || currentUser?.uid);
     if(nextStatus === "Delivered") return (cur === "Dispatched" || cur === "Picked Up") && Boolean(order?.pickedUpBy);
     return false;
   }
@@ -1433,6 +1486,7 @@ function buildSideNavHtml(counts){
     { key:"home",       ico:"🏠", label:"Dashboard", cnt:"" },
     { key:"approvals", ico:"✅", label:"Approvals", cnt: (counts.riders||0)+(counts.sellers||0) },
     { key:"orders",    ico:"📦", label:"Pending Orders", cnt: counts.orders||0 },
+    { key:"obd",       ico:"🧾", label:"OBD Assignment", cnt: counts.obdReady ?? 0 },
     { key:"posters",   ico:"🖼️", label:"Poster Manager", cnt:"" },
     { key:"catalog",   ico:"📦", label:"Catalog", cnt: counts.catalog||0 },
     { key:"prices",    ico:"₹",  label:"Price Manager", cnt: "" },
@@ -1446,6 +1500,7 @@ function buildSideNavHtml(counts){
     { key:"label",     ico:"🏷️", label:"Label & QR", cnt: "" }
   ] : [
     { key:"orders",    ico:"🛵", label:"Pickup & QR", cnt: counts.riderOrders ?? "" },
+    { key:"gps",       ico:"🧭", label:"GPS & Navigation", cnt: "" },
     { key:"payout",    ico:"💸", label:"Today Payout", cnt: "" },
     { key:"profile",   ico:"🪪", label:"Rider Profile", cnt: "" }
   ];
@@ -1546,7 +1601,7 @@ function buildMobileBottomNav(){
   const isAdm = activePortal === "admin";
   const isSel = activePortal === "seller";
   const items = isAdm ? [
-    ["home","⌂","Home"],["orders","📦","Orders"],["approvals","✓","Approvals"],["catalog","＋","Catalog"],["prices","₹","Prices"],["payouts","💸","Payouts"],["coupons","🎟","Coupons"],["help","☏","Help"]
+    ["home","⌂","Home"],["orders","📦","Orders"],["obd","🧾","OBD"],["approvals","✓","Approvals"],["catalog","＋","Catalog"],["prices","₹","Prices"],["payouts","💸","Payouts"],["coupons","🎟","Coupons"],["help","☏","Help"]
   ] : isSel ? [
     ["orders","📦","Orders"],["upload","＋","Add"],["ledger","📒","Ledger"],["label","▦","Labels"]
   ] : [
@@ -1690,6 +1745,35 @@ async function renderRiderPortal(box){
     </div>`;
     return;
   }
+  if(riderTab === "gps"){
+    const activeOrders = (window._riderDeliveryCache || []).filter(o =>
+      ["Dispatched","Picked Up","Out for delivery"].includes(String(o.status||""))
+    );
+    const selected = activeOrders.find(o=>o.id===window._gkActiveGpsOrderId) || activeOrders[0];
+    box.innerHTML = `<section class="rider-gps-page">
+      <div class="rider-hero">
+        <div class="rider-hero-top"><span class="rider-live-dot"></span> RIDER NAVIGATION</div>
+        <h2>GPS &amp; Live Navigation</h2>
+        <p>अपनी लोकेशन शेयरिंग चालू करें। GPS केवल चुने हुए सक्रिय डिलीवरी ऑर्डर के लिए चलेगा।</p>
+        <div class="rider-gps-actions">
+          <button class="rider-gps-start" type="button" onclick="startRiderNavigation()">◎ Start Live GPS</button>
+          <button class="rider-gps-stop" type="button" onclick="stopRiderNavigation()">Stop GPS</button>
+        </div>
+      </div>
+      <div class="rider-gps-info">
+        <div><small>ACTIVE DELIVERY</small><b id="gkGpsActiveOrder">${selected ? '#'+safe(selected.id) : 'No active order'}</b></div>
+        <div><small>GPS STATUS</small><b id="gkRiderGpsStatus">GPS is waiting to start…</b></div>
+      </div>
+      <div class="rider-map-head"><div><b>Live location map</b><small>Map updates when GPS location is received</small></div><span>📍</span></div>
+      <div id="gkRiderMiniMap" class="rider-map-canvas"></div>
+      <div class="rider-gps-note">नोट: ब्राउज़र में GPS पेज खुला रहने पर लाइव ट्रैकिंग चलेगी। स्क्रीन बंद होने पर लगातार ट्रैकिंग के लिए Android APK में native background location service और location permissions आवश्यक हैं।</div>
+    </section>`;
+    if(selected && window._gkActiveGpsOrderId) {
+      const st=document.getElementById("gkRiderGpsStatus");
+      if(st) st.textContent="Tracking order #"+window._gkActiveGpsOrderId;
+    }
+    return;
+  }
   if(riderTab === "profile"){
     box.innerHTML = `<div class="card">
       <h2>Rider Profile</h2>
@@ -1706,6 +1790,19 @@ async function renderRiderPortal(box){
       </div>
       <button type="button" class="btn btn-outline" onclick="loadRiderOrders()">↻ Refresh</button>
     </div>
+    <div class="rider-quick-find">
+      <div class="rider-quick-title"><span>⚡</span><div><b>Quick Order Finder</b><small>Order ID खोजें या QR स्कैन करें</small></div></div>
+      <div class="rider-quick-row">
+        <input id="riderQuickOrderSearch" type="search" placeholder="Enter full Order ID…" onkeydown="if(event.key==='Enter')quickFindRiderOrder()">
+        <button type="button" onclick="quickFindRiderOrder()">Search</button>
+        <button type="button" class="rider-scan-btn" onclick="startQuickRiderQr()">▦ Scan QR</button>
+      </div>
+      <div id="riderQuickScanBox" class="rider-quick-scan" hidden>
+        <video id="riderQuickVideo" playsinline muted></video>
+        <div class="rider-quick-scan-actions"><span id="riderQuickScanStatus">Camera starting…</span><button type="button" onclick="stopQuickRiderQr()">Close camera</button></div>
+      </div>
+      <div id="riderQuickFindStatus" class="rider-quick-status"></div>
+    </div>
     <div class="rider-subtabs">
       <button type="button" class="rider-subtab ${riderQueueTab==='pickup'?'active':''}" id="rTabPickup" onclick="switchRiderQueueTab('pickup')">📦 Pickup Section</button>
       <button type="button" class="rider-subtab ${riderQueueTab==='delivery'?'active':''}" id="rTabDelivery" onclick="switchRiderQueueTab('delivery')">🛵 Delivery Section</button>
@@ -1720,6 +1817,88 @@ async function renderRiderPortal(box){
 }
 
 
+let _riderQuickStream=null, _riderQuickRaf=null;
+function quickFindRiderOrder(){
+  const q=(document.getElementById("riderQuickOrderSearch")?.value||"").trim().toLowerCase();
+  const status=document.getElementById("riderQuickFindStatus");
+  if(!q){if(status)status.textContent="पहले Order ID डालें।";return;}
+  const rows=[...(window._riderPickupCache||[]),...(window._riderDeliveryCache||[])];
+  const found=rows.find(o=>String(o.id||"").toLowerCase()===q || String(o.id||"").toLowerCase().includes(q));
+  if(!found){if(status)status.textContent="इस Rider की उपलब्ध Order List में यह Order ID नहीं मिली।";return;}
+  const isDelivery=["Dispatched","Picked Up","Out for delivery","Delivered","Delivery Failed"].includes(String(found.status||""));
+  riderQueueTab=isDelivery?"delivery":"pickup";
+  const search=document.getElementById("riderOrderSearch");
+  if(search)search.value=found.id;
+  filterRiderOrdersDom();
+  if(status)status.textContent="Order मिला: #"+found.id+" · "+found.status;
+}
+async function startQuickRiderQr(){
+  const box=document.getElementById("riderQuickScanBox"), video=document.getElementById("riderQuickVideo");
+  const status=document.getElementById("riderQuickScanStatus");
+  if(!box||!video)return;
+  if(!navigator.mediaDevices?.getUserMedia||typeof jsQR!=="function"){if(status)status.textContent="Camera/QR scanner इस डिवाइस पर उपलब्ध नहीं है।";box.hidden=false;return;}
+  try{
+    box.hidden=false;
+    _riderQuickStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    video.srcObject=_riderQuickStream;await video.play();
+    const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+    const scan=()=>{
+      if(!_riderQuickStream)return;
+      if(video.readyState>=2){
+        canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+        ctx.drawImage(video,0,0,canvas.width,canvas.height);
+        const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+        const code=jsQR(image.data,image.width,image.height);
+        if(code?.data){
+          const raw=String(code.data).trim();
+          const token=extractAuthorizedQrToken(raw);
+          stopQuickRiderQr();
+          const rows=[...(window._riderPickupCache||[]),...(window._riderDeliveryCache||[])];
+          const found=rows.find(o=>String(o.id)===raw || String(o.id)===token || getOrderPickupQrToken(o,o.id)===token);
+          const statusBox=document.getElementById("riderQuickFindStatus");
+          if(found){
+            const isDelivery=["Dispatched","Picked Up","Out for delivery","Delivered","Delivery Failed"].includes(String(found.status||""));
+            riderQueueTab=isDelivery?"delivery":"pickup";
+            const input=document.getElementById("riderOrderSearch");if(input)input.value=found.id;
+            filterRiderOrdersDom();
+            if(statusBox)statusBox.textContent="QR से Order मिला: #"+found.id+" · "+found.status;
+          }else if(statusBox)statusBox.textContent="QR पढ़ लिया, लेकिन यह Order आपकी Rider List में उपलब्ध नहीं है।";
+          return;
+        }
+      }
+      _riderQuickRaf=requestAnimationFrame(scan);
+    };
+    if(status)status.textContent="QR को कैमरे के सामने रखें…";
+    _riderQuickRaf=requestAnimationFrame(scan);
+  }catch(e){if(status)status.textContent="Camera permission error: "+(e.message||e);stopQuickRiderQr();}
+}
+function stopQuickRiderQr(){
+  if(_riderQuickRaf){cancelAnimationFrame(_riderQuickRaf);_riderQuickRaf=null;}
+  if(_riderQuickStream){_riderQuickStream.getTracks().forEach(t=>t.stop());_riderQuickStream=null;}
+  const video=document.getElementById("riderQuickVideo");if(video)video.srcObject=null;
+  const box=document.getElementById("riderQuickScanBox");if(box)box.hidden=true;
+}
+async function startRiderNavigation(){
+  let rows=(window._riderDeliveryCache||[]).filter(o=>["Dispatched","Picked Up","Out for delivery"].includes(String(o.status||"")));
+  if(!rows.length && db && currentUser){
+    try{
+      const snap=await db.collection("gumaniHubOrders").where("assignedRiderUid","==",currentUser.uid).limit(100).get();
+      rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(o=>["Dispatched","Picked Up","Out for delivery"].includes(String(o.status||"")));
+      window._riderDeliveryCache=rows;
+    }catch(e){toast("Active delivery list load नहीं हुई: "+(e.message||e));return;}
+  }
+  const order=rows.find(o=>o.id===window._gkActiveGpsOrderId)||rows[0];
+  if(!order){toast("GPS चालू करने के लिए पहले Pickup QR verify करके active delivery शुरू करें।");return;}
+  const status=document.getElementById("gkRiderGpsStatus");
+  if(status)status.textContent="GPS permission मांगी जा रही है…";
+  if(window.gkStartRiderGps)await window.gkStartRiderGps(order.id);
+  const active=document.getElementById("gkGpsActiveOrder");if(active)active.textContent="#"+order.id;
+}
+function stopRiderNavigation(){
+  const id=window._gkActiveGpsOrderId;
+  if(id&&window.gkStopRiderGps)window.gkStopRiderGps(id);
+  else {const st=document.getElementById("gkRiderGpsStatus");if(st)st.textContent="GPS पहले से बंद है।";}
+}
 function generateRoleId(prefix){
   const n = Math.floor(10 + Math.random()*90);
   return String(prefix) + String(n);
@@ -1771,14 +1950,10 @@ async function loadRiderOrders(){
   if(!box || !db) return;
   try{
     // Security-rules-compatible reads: ready pickup queue + this Rider's assigned orders only.
-    const [pickupSnap, assignedSnap] = await Promise.all([
-      db.collection("gumaniHubOrders").where("status","==","Packing").where("packetConfirmed","==",true).limit(100).get(),
-      db.collection("gumaniHubOrders").where("assignedRiderUid","==",currentUser.uid).limit(100).get()
-    ]);
-    const unique = new Map();
-    [...pickupSnap.docs, ...assignedSnap.docs].forEach(d=>unique.set(d.id,{id:d.id,...d.data()}));
-    const all = Array.from(unique.values());
-    const pickupRows = all.filter(o=>["Confirmed","Packing"].includes(String(o.status||"")));
+    const assignedSnap = await db.collection("gumaniHubOrders").where("assignedRiderUid","==",currentUser.uid).limit(100).get();
+    const all = assignedSnap.docs.map(d=>({id:d.id,...d.data()}));
+    // OBD gate: only orders explicitly assigned by Admin are visible in the Rider pickup queue.
+    const pickupRows = all.filter(o=>String(o.status||"")==="Packing" && o.packetConfirmed===true && o.assignedRiderUid===currentUser.uid);
     const deliveryRows = all.filter(o=>{
       const st = String(o.status||"");
       if(st === "Dispatched" || st === "Picked Up" || st === "Out for delivery" || (st === "Delivery Failed" && o.redeliveryRequested === true)) return true;
@@ -1800,7 +1975,7 @@ function renderRiderOrdersRows(rows){
     const pickupQr = getOrderPickupQrToken(o, o.id);
     const st = String(o.status || "Pending");
     const isConfirmedLocked = st === "Confirmed";
-    const isPackingReady = st === "Packing" && o.packetConfirmed === true;
+    const isPackingReady = st === "Packing" && o.packetConfirmed === true && o.assignedRiderUid === currentUser?.uid;
     const isPicked = st === "Picked Up" || st === "Dispatched" || st === "Out for delivery";
     const isDelivered = st === "Delivered";
     const isFailed = st === "Delivery Failed";
@@ -2707,7 +2882,7 @@ async function openSellerLabel(orderId, trk){
           <div class="amz-row">
             <div>
               <div class="amz-lbl">Order ID</div>
-              <b>#${safe(orderId.slice(0,8).toUpperCase())}</b>
+              <b>#${safe(orderId.slice(0,8).toUpperCase())}</b>${window.gkExchangeOrderLabel?.(o)?`<div style="margin-top:4px;color:#7c3aed;font-size:10px;font-weight:800">${safe(window.gkExchangeOrderLabel(o))}</div>`:''}
             </div>
             <div style="text-align:right">
               <div class="amz-lbl">Tracking ID</div>
@@ -2917,7 +3092,11 @@ async function packAndRequestRider(orderId, trk){
   await withLoading(()=> db.collection("gumaniHubOrders").doc(orderId).update({
     status: "Packing",
     packetConfirmed: true,
-    riderRequested: true,
+    riderRequested: false,
+    obdStatus: "Awaiting Admin Assignment",
+    assignedRiderUid: firebase.firestore.FieldValue.delete(),
+    assignedRiderName: firebase.firestore.FieldValue.delete(),
+    assignedRiderPhone: firebase.firestore.FieldValue.delete(),
     trackingId: trk,
     qrToken: pickupQrToken,
     pickupQrToken,
@@ -2928,11 +3107,72 @@ async function packAndRequestRider(orderId, trk){
     packedAt: firebase.firestore.FieldValue.serverTimestamp(),
     "statusHistory.Packing": new Date().toISOString()
   }));
-  toast("Packet confirmed & sent to Rider Panel ✓");
+  toast("Packaging complete. Order sent to Admin OBD for rider assignment ✓");
   loadSellerOrders();
 }
 
 /* ================= ADMIN PORTAL ================= */
+
+function filterObdOrders(){
+  const box=document.getElementById("obdOrdersRows");
+  if(!box)return;
+  const q=(document.getElementById("obdSearch")?.value||"").trim().toLowerCase();
+  const state=document.getElementById("obdState")?.value||"";
+  const orders=window._gkObdOrders||[];
+  const riders=window._gkObdRiders||[];
+  const rows=orders.filter(o=>{
+    const hay=`${o.id} ${o.customerName||""} ${o.customerPhone||""} ${o.village||""} ${(o.items||[]).map(i=>i.name).join(" ")}`.toLowerCase();
+    return (!q||hay.includes(q)) && (!state || (state==="assigned"?!!o.assignedRiderUid:!o.assignedRiderUid));
+  });
+  box.innerHTML=rows.length?rows.map(o=>{
+    const assigned=!!o.assignedRiderUid;
+    const opts=riders.map(r=>`<option value="${safe(r.uid||r.id)}" ${o.assignedRiderUid===(r.uid||r.id)?"selected":""}>${safe(r.name||r.email||"Rider")} · ${safe(r.phone||"")}</option>`).join("");
+    return `<div class="list-item" style="align-items:flex-start">
+      <div style="flex:1;min-width:220px">
+        <b>Order #${safe(String(o.id).slice(0,8).toUpperCase())}</b>
+        <span class="badge ${assigned?"b-approved":"b-pending"}">${assigned?"Assigned":"Awaiting Assignment"}</span>
+        <small>Customer: <b>${safe(o.customerName||"Customer")}</b> · ${safe(o.customerPhone||"No phone")}</small>
+        <small>Parcel: ${(o.items||[]).map(i=>`${safe(i.name)} × ${safe(i.qty||1)}`).join(", ")||"Parcel"}</small>
+        <small>Village: ${safe(o.village||"—")} · Total: ${money(o.subtotal||0)}</small>
+        <small>Tracking: ${safe(o.trackingId||"—")}</small>
+        ${assigned?`<small>Current Rider: <b>${safe(o.assignedRiderName||"Rider")}</b> · ${safe(o.assignedRiderPhone||"")}</small>`:""}
+      </div>
+      <div style="min-width:220px;display:grid;gap:7px">
+        <select id="obd-rider-${safe(o.id)}" aria-label="Select rider"><option value="">Select approved Rider</option>${opts}</select>
+        <button type="button" class="btn btn-primary" onclick="assignObdRider('${safe(o.id)}')">${assigned?"Update Rider Assignment":"Assign to Rider"}</button>
+      </div>
+    </div>`;
+  }).join(""):"<p class='sub'>No packed orders waiting in OBD.</p>";
+}
+async function assignObdRider(orderId){
+  if(!db||!currentUser||!isAuthorizedAdmin(currentUser)){toast("Admin access required");return;}
+  const uid=document.getElementById("obd-rider-"+orderId)?.value||"";
+  if(!uid){toast("Please select an approved Rider");return;}
+  const rider=(window._gkObdRiders||[]).find(r=>String(r.uid||r.id)===String(uid));
+  if(!rider){toast("Approved Rider not found");return;}
+  try{
+    await withLoading(async()=>{
+      const ref=db.collection("gumaniHubOrders").doc(orderId);
+      const snap=await ref.get();
+      if(!snap.exists)throw new Error("Order not found");
+      const o=snap.data()||{};
+      if(String(o.status||"")!=="Packing"||o.packetConfirmed!==true)throw new Error("Only seller-packed orders can be assigned in OBD");
+      await ref.update({
+        assignedRiderUid:uid,
+        assignedRiderName:rider.name||rider.email||"Rider",
+        assignedRiderPhone:rider.phone||"",
+        assignedRiderId:rider.riderId||"",
+        riderRequested:true,
+        obdStatus:"Assigned",
+        obdAssignedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        obdAssignedBy:currentUser.uid,
+        "statusHistory.OBD Assigned":new Date().toISOString()
+      });
+    });
+    toast("OBD assignment saved. This order is now visible only to the selected Rider ✓");
+    renderWorkspace();
+  }catch(e){console.error("OBD assignment failed",e);toast(e.message||"Could not assign Rider");}
+}
 
 async function loadCatalogOverrides(){
   if(!db) return;
@@ -3195,7 +3435,7 @@ async function renderAdminPortal(box){
 
     <div id="adminTabBody"></div>`;
   const todayDeliveredCount = orders.filter(isDeliveredToday).length;
-  window._gkSideCounts = { riders: rSnap.size, sellers: sSnap.size, orders: orders.length, catalog: BASE_CATALOG.length + pSnap.size, tickets: tSnap.size, todayDelivered: todayDeliveredCount };
+  window._gkSideCounts = { riders: rSnap.size, sellers: sSnap.size, orders: orders.length, catalog: BASE_CATALOG.length + pSnap.size, tickets: tSnap.size, todayDelivered: todayDeliveredCount, obdReady: orders.filter(o=>o.status==="Packing"&&o.packetConfirmed===true&&!o.assignedRiderUid).length };
   const sideRail = document.getElementById("gkSideRail");
   if (sideRail) {
     const tmp = document.createElement("div");
@@ -3279,6 +3519,30 @@ async function renderAdminPortal(box){
       <div id="admOrdersRows" class="verify-list"></div>
     </div>`;
     filterAdminOrdersDom();
+  }else if(adminTab === "obd"){
+    const ready = orders.filter(o=>String(o.status||"")==="Packing" && o.packetConfirmed===true);
+    const approved = ridersList.filter(r=>String(r.status||"").toLowerCase()==="approved");
+    window._gkObdOrders = ready;
+    window._gkObdRiders = approved;
+    tabBody.innerHTML = `<div class="card">
+      <div class="bar-head">
+        <div><h2 style="margin:0">🧾 Order Bounding Division (OBD)</h2>
+        <p class="sub" style="margin:3px 0 0">Seller की packaging पूरी होने के बाद parcel यहाँ आएगा। Admin जिस Rider को assign करेगा, सिर्फ उसी Rider को order मिलेगा।</p></div>
+        <button type="button" class="btn btn-outline" onclick="renderWorkspace()">↻ Refresh</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-tile"><small>Ready for OBD</small><b>${ready.filter(o=>!o.assignedRiderUid).length}</b></div>
+        <div class="stat-tile"><small>Assigned</small><b>${ready.filter(o=>!!o.assignedRiderUid).length}</b></div>
+        <div class="stat-tile"><small>Approved Riders</small><b>${approved.length}</b></div>
+      </div>
+      <div class="filter-bar" style="margin:12px 0">
+        <input id="obdSearch" placeholder="Search order, customer, village..." oninput="filterObdOrders()" />
+        <select id="obdState" onchange="filterObdOrders()"><option value="">All OBD Orders</option><option value="unassigned">Awaiting Assignment</option><option value="assigned">Assigned</option></select>
+      </div>
+      <div id="obdOrdersRows"></div>
+      ${approved.length ? "" : `<p class="sub">No approved Rider available. Approve a Rider first.</p>`}
+    </div>`;
+    filterObdOrders();
   }else if(adminTab === "posters"){
     tabBody.innerHTML = `<div class="card">
       <div class="bar-head"><div><h2 style="margin:0">Website Poster Manager</h2><p class="sub">Upload, publish, hide or remove promotional posters.</p></div><button type="button" class="btn btn-outline" onclick="loadAdminPosters()">Refresh</button></div>
@@ -3841,7 +4105,7 @@ renderWorkspace();
  function addOfficeCard(){if(activePortal!=='admin'||!isAuthorizedAdmin(currentUser))return;const host=document.getElementById('adminTabBody');if(!host||$('gkOfficeGpsCard'))return;const c=document.createElement('section');c.id='gkOfficeGpsCard';c.innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px">🏢</div><div><h3>Office Location & Delivery GPS</h3><p style="margin:2px 0">Office address/landmark aur GPS pin yahin set karein. Yeh location sabhi delivery routes ka starting point hogi.</p></div></div><label style="font-size:12px;font-weight:800">Office address / landmark (optional but recommended)</label><input id="gkOfficeAddressInput" placeholder="Office address, village, landmark"><button id="gkSaveOfficeGps">📍 Use This Device GPS & Save Office</button><button id="gkLoadOfficeGps" style="background:#e8f0fb;color:#174a82">Show Saved Location</button><div id="gkOfficeGpsStatus" class="gk-gps-status">Office GPS not loaded.</div><div id="gkOfficeMiniMap"></div>`;host.prepend(c);$('gkSaveOfficeGps').onclick=async()=>{try{$('gkOfficeGpsStatus').textContent='GPS permission ka intezar…';const p=await gps();await db.collection('gumaniHubSettings').doc('officeLocation').set({lat:p.lat,lng:p.lng,accuracy:p.accuracy,address:$('gkOfficeAddressInput').value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid},{merge:true});$('gkOfficeGpsStatus').textContent=`Office location saved ✓ (${p.lat.toFixed(6)}, ${p.lng.toFixed(6)})`;showOfficeMap(p)}catch(e){$('gkOfficeGpsStatus').textContent='Save failed: '+(e.message||e)}};$('gkLoadOfficeGps').onclick=loadOffice;loadOffice()}
  async function loadOffice(){try{const d=await db.collection('gumaniHubSettings').doc('officeLocation').get();if(!d.exists){$('gkOfficeGpsStatus').textContent='Office location abhi set nahi hai.';return}const x=d.data();$('gkOfficeAddressInput').value=x.address||'';$('gkOfficeGpsStatus').textContent=`Saved office: ${x.address||'Address not added'} · ${Number(x.lat).toFixed(6)}, ${Number(x.lng).toFixed(6)}`;showOfficeMap({lat:Number(x.lat),lng:Number(x.lng)})}catch(e){$('gkOfficeGpsStatus').textContent='Could not load office location: '+e.message}}
  function showOfficeMap(p){if(!window.L)return;const el=$('gkOfficeMiniMap');if(!miniMap){miniMap=L.map(el).setView([p.lat,p.lng],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(miniMap)}miniMap.setView([p.lat,p.lng],16);if(officeMarker)officeMarker.setLatLng([p.lat,p.lng]);else officeMarker=L.marker([p.lat,p.lng]).addTo(miniMap).bindPopup('Gumani Kart Office');setTimeout(()=>miniMap.invalidateSize(),200)}
- function addRiderCard(){if(activePortal!=='rider'||!currentUser)return;const host=document.getElementById('portalWorkspace');if(!host||$('gkRiderGpsCard'))return;const c=document.createElement('section');c.id='gkRiderGpsCard';c.innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px">🛵</div><div><h3>Automatic Live Delivery GPS</h3><p style="margin:2px 0">Pickup QR scan hote hi assigned order ke liye GPS automatically start hoga. Delivered/Cancelled hone tak tracking active rahegi. Android APK integration ke liye native background location bridge bhi ready hai.</p></div></div><div id="gkRiderGpsStatus" class="gk-gps-status">Waiting for an active delivery…</div><div id="gkRiderMiniMap"></div>`;host.prepend(c)}
+ function addRiderCard(){ /* GPS is now available from the Rider Navigation menu. */ }
  async function persistRiderLocation(orderId,coords){
    if(!currentUser||!db||!orderId)return;
    const loc={lat:Number(coords.latitude??coords.lat),lng:Number(coords.longitude??coords.lng),accuracy:Number(coords.accuracy||0),heading:Number(coords.heading||0),speed:Number(coords.speed||0),clientTime:new Date().toISOString()};
@@ -3956,6 +4220,10 @@ window.adminUploadProduct=async function(){const restaurantId=document.getElemen
 const obs=new MutationObserver(()=>{addRestaurantManager();addProductRestaurantSelector()});obs.observe(document.body,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',()=>{addRestaurantManager();addProductRestaurantSelector()});
 })();
 
+</script>
+<script>
+// Exchange orders use RT-prefixed IDs and follow the existing seller/rider fulfillment workflow.
+window.gkExchangeOrderLabel=function(order){return order&&(order.returnOrder||String(order.id||'').startsWith('RT'))?'EXCHANGE ORDER · RT TRACKING · ONE-TIME EXCHANGE · NO FURTHER RETURNS':'';};
 </script>
 </body>
 </html>
