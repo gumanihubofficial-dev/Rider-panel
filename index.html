@@ -3846,5 +3846,62 @@ const obs=new MutationObserver(()=>{addRestaurantManager();addProductRestaurantS
 // Exchange orders use RT-prefixed IDs and follow the existing seller/rider fulfillment workflow.
 window.gkExchangeOrderLabel=function(order){return order&&(order.returnOrder||String(order.id||'').startsWith('RT'))?'EXCHANGE ORDER · RT TRACKING · ONE-TIME EXCHANGE · NO FURTHER RETURNS':'';};
 </script>
+<script>
+(()=>{
+const ref=()=>db.collection('gumaniHubBookings');
+const ok=p=>p&&String(p.status||'').toLowerCase()==='approved';
+function section(box,id,title){
+  box.querySelector('#'+id)?.remove();
+  const d=document.createElement('details');d.id=id;d.className='card';d.style.marginBottom='16px';
+  d.innerHTML=`<summary style="font-weight:800;font-size:17px;cursor:pointer">${title}</summary><div></div>`;
+  box.prepend(d);return d.lastElementChild;
+}
+const info=b=>`<b>${safe(b.type)} — ${safe(b.trackingId)}</b><p>${safe(b.date)}, ${safe(b.time)}<br>${safe(b.customer)}, <a href="tel:${safe(b.phone)}">${safe(b.phone)}</a><br>${safe(b.address)}<br>${safe(b.work)}</p><p><b>Status: ${safe(b.status)}</b></p>`;
+const block=html=>{const e=document.createElement('div');e.style.cssText='border-top:1px solid #dbe3ee;padding:14px 0';e.innerHTML=html;return e;};
+const btn=(parent,text,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-primary';b.style.margin='6px 6px 0 0';b.textContent=text;b.onclick=async()=>{b.disabled=true;try{await fn();toast('Updated');}catch(e){console.warn(e);toast('Update nahi hua. Permission ya internet check karein.');b.disabled=false;}};parent.append(b);};
+const closed=b=>['Completed and closed','Cancelled'].includes(b.status);
+const watch={};
+function listen(key,query,el,draw){
+  watch[key]?.();
+  watch[key]=query.onSnapshot(q=>{el.textContent='';const rows=q.docs.map(d=>({id:d.id,...d.data()})).filter(b=>!closed(b));if(!rows.length)el.append(block('Abhi koi booking nahi hai.'));rows.forEach(b=>el.append(draw(b)));},e=>{el.textContent='Bookings load nahi hui: '+e.message;});
+}
+function workerPanel(box){
+  if(!ok(getEffectiveRiderProfile()))return;
+  const uid=getEffectiveRiderProfile().uid||getEffectiveRiderProfile().id;
+  listen('worker',ref().where('workerUid','==',uid),section(box,'gkWorker','🔧 Worker Panel'),b=>{
+    const e=block(info(b));
+    if(['Confirmed','Arranging worker'].includes(b.status))btn(e,'Main pahunch gaya',()=>ref().doc(b.id).update({status:'At your doorstep'}));
+    if(['At your doorstep','Work in progress'].includes(b.status))btn(e,'Kaam complete ho gaya',()=>ref().doc(b.id).update({status:'Completed and closed'}));
+    return e;
+  });
+}
+async function arrange(box,id){
+  const el=section(box,id,'🧰 Worker Arranging');
+  try{
+    const workers=(await db.collection('gumaniHubRiders').get()).docs.map(d=>({uid:d.id,...d.data()})).filter(ok);
+    listen(id,ref(),el,b=>{
+      const e=block(info(b));
+      const s=document.createElement('select');s.style.cssText='width:100%;padding:10px';
+      s.add(new Option('Worker chunein',''));workers.forEach(w=>s.add(new Option(`${w.name} (${w.phone})`,w.uid)));s.value=b.workerUid||'';e.append(s);
+      btn(e,'Arrange worker',async()=>{const w=workers.find(x=>x.uid===s.value);if(!w)throw new Error('Worker chunein');await ref().doc(b.id).update({workerUid:w.uid,workerName:w.name,workerPhone:w.phone,status:'Arranging worker'});});
+      return e;
+    });
+  }catch(e){el.textContent='Workers load nahi hue: '+e.message;}
+}
+function banner(box){
+  if(!isAuthorizedAdmin(currentUser))return;
+  const el=section(box,'gkBanner','📣 Home Offer Banner');
+  el.innerHTML=`<form>${[['label','Chhoti heading'],['title','Badi heading'],['text','Details'],['date','Launch / offer date']].map(([n,l])=>`<label class="field"><span>${l}</span><input name="${n}" type="${n==='date'?'date':'text'}"></label>`).join('')}<label class="field"><span>Website par</span><select name="active"><option value="1">Offer banner dikhayein</option><option value="">Normal banner</option></select></label><button class="btn btn-primary">Publish</button></form>`;
+  const f=el.firstElementChild,doc=db.collection('gumaniHubSettings').doc('homeBanner');
+  doc.get().then(d=>{const v=d.data();if(v){['label','title','text','date'].forEach(n=>f.elements[n].value=v[n]||'');f.elements.active.value=v.active?'1':'';}}).catch(e=>console.warn(e));
+  f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));v.active=!!v.active;doc.set(v).then(()=>toast('Banner publish ho gaya'),x=>toast('Publish nahi hua: '+x.message));};
+}
+const after=(fn,extra)=>function(box){const r=fn.apply(this,arguments);Promise.resolve(r).then(()=>extra(box));return r;};
+renderRiderPortal=after(renderRiderPortal,box=>{
+  workerPanel(box);
+  const h=box.querySelector('h2');if(h&&h.textContent==='Rider Registration Form')h.textContent='Rider + Worker Registration';
+});
+})();
+</script>
 </body>
 </html>
